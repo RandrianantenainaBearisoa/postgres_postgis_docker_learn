@@ -1,0 +1,15 @@
+name: global-pg
+
+services:
+  db:
+    image: postgis/postgis:17-master
+    container_name: pg-central
+    environment:
+      - POSTGRES_PASSWORD=my_pg_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - "pg_data:/var/lib/postgresql/data"
+
+volumes:
+  pg_data:
